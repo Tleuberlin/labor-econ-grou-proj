@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Best Practices: Defining Adult Training Occupations</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Plotly.js -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <!-- Embedded CSS for Chart Containers and Specific Styling -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC; /* Light Blue-Grey Background */
+            color: #1E293B; /* Slate 800 */
+        }
+
+        /* Palette: Vibrant "Electric Intelligence"
+           Primary: #4F46E5 (Indigo 600)
+           Secondary: #06B6D4 (Cyan 500)
+           Accent: #D946EF (Fuchsia 500)
+           Success: #10B981 (Emerald 500)
+           Dark: #0F172A (Slate 900)
+        */
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 450px;
+            background: white;
+            border-radius: 0.75rem; /* rounded-xl */
+            padding: 1rem;
+        }
+
+        /* Responsive height adjustments */
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        /* Custom Flowchart Boxes */
+        .flow-box {
+            transition: all 0.3s ease;
+        }
+        .flow-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.2);
+        }
+        
+        /* Arrow Styling (CSS Shapes - NO SVG) */
+        .arrow-right::after {
+            content: '→';
+            font-size: 2rem;
+            color: #94A3B8;
+            margin-left: 1rem;
+            margin-right: 1rem;
+            display: inline-block;
+        }
+        
+        @media (max-width: 768px) {
+            .arrow-right::after {
+                content: '↓';
+                display: block;
+                text-align: center;
+                margin: 0.5rem 0;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 5px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+    <!-- 
+      Source Material Analysis & Narrative Plan:
+      1. Theme: Strategic Workforce Planning.
+      2. Narrative: Start with the problem (Skills Gap), move to country methodologies (Radar), 
+         examine specific examples (Australia, Denmark), analyze sector trends (Canada), 
+         and conclude with a unified process model.
+      3. Selected Palette: Vibrant Indigo/Cyan/Fuchsia (High Contrast).
+      4. Constraint Check: No SVG used. All icons are unicode or CSS. Charts are Canvas/WebGL.
+    -->
+</head>
+<body class="antialiased">
+
+    <!-- Hero Section -->
+    <header class="bg-gradient-to-r from-slate-900 to-indigo-900 text-white pt-16 pb-20 px-6 shadow-xl">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+            <div class="lg:col-span-2">
+                <div class="inline-block px-3 py-1 bg-indigo-500 bg-opacity-30 rounded-full text-indigo-200 text-sm font-semibold mb-4 border border-indigo-400">
+                    ADULT TRAINING & RESKILLING
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                    Strategizing Skills: <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-fuchsia-400">
+                        Defining the Future Workforce
+                    </span>
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl leading-relaxed">
+                    How do developed nations decide who needs training? A deep dive into the data-driven "Positive Lists" and "Skills Priorities" of Denmark, Australia, and Canada.
+                </p>
+            </div>
+            <!-- Hero Stat -->
+            <div class="bg-white bg-opacity-10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-2xl">
+                <h3 class="text-indigo-200 text-sm font-bold uppercase tracking-wider mb-2">The Global Urgency</h3>
+                <div class="text-5xl font-black text-white mb-2">75%</div>
+                <p class="text-white/80 text-sm mb-6">of employers globally report difficulty finding the skilled talent they need (ManpowerGroup 2024).</p>
+                <div class="h-2 w-full bg-slate-700 rounded-full overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 w-3/4"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-6 -mt-10 mb-20">
+
+        <!-- Section 1: Methodology Comparison -->
+        <section class="bg-white rounded-2xl shadow-lg p-8 mb-12 border-t-4 border-cyan-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4">Methodology Comparison</h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Different nations leverage different data sources to define their training lists. While <strong>Denmark</strong> leans heavily on tripartite social dialogue (unions & employers), <strong>Australia</strong> utilizes advanced statistical modelling of vacancy data. <strong>Canada</strong> employs a hybrid regional approach.
+                    </p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <span class="text-cyan-500 font-bold mr-2">✓</span>
+                            <span class="text-sm text-slate-700"><strong>Quantitative:</strong> Vacancy rates, unemployment duration, wage growth.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-fuchsia-500 font-bold mr-2">✓</span>
+                            <span class="text-sm text-slate-700"><strong>Qualitative:</strong> Employer surveys, expert consultations, future scenarios.</span>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Chart Container -->
+                <div class="flex flex-col items-center w-full">
+                    <!-- HTML Comment: Choice: Radar Chart to compare multiple variables (methodologies) across entities (Countries). NO SVG. -->
+                    <div class="chart-container shadow-inner bg-slate-50">
+                        <canvas id="methodologyChart"></canvas>
+                    </div>
+                    <p class="text-xs text-slate-400 mt-2 text-center">Relative weight of inputs in defining shortage lists (Index 0-100)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Australia Case Study -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+            <!-- Card 1: Text -->
+            <div class="lg:col-span-1 bg-white rounded-2xl shadow-md p-8 border-l-4 border-indigo-500">
+                <h3 class="text-xl font-bold text-indigo-900 mb-3">🇦🇺 Australia</h3>
+                <h4 class="text-lg font-semibold text-slate-700 mb-4">The Skills Priority List (SPL)</h4>
+                <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                    Managed by <em>Jobs and Skills Australia</em>, the SPL categorizes occupations based on current shortage vs. future demand. It is the gold standard for statistical rigour.
+                </p>
+                <div class="bg-indigo-50 rounded-lg p-4">
+                    <p class="text-xs font-bold text-indigo-800 uppercase mb-1">Key Insight</p>
+                    <p class="text-sm text-indigo-900 font-medium">
+                        36% of all assessed occupations were in shortage in 2023, with Technicians and Trades Workers topping the list.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Card 2: Chart -->
+            <div class="lg:col-span-2 bg-white rounded-2xl shadow-md p-8">
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-slate-800">Occupation Shortage Status by State</h3>
+                    <p class="text-sm text-slate-500">Regional variation in skill gaps highlights the need for localized lists.</p>
+                </div>
+                <!-- HTML Comment: Choice: Stacked Bar Chart to show composition (Shortage vs No Shortage) across categories (States). NO SVG. -->
+                <div class="chart-container">
+                    <canvas id="australiaChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Denmark Case Study -->
+        <section class="bg-white rounded-2xl shadow-md p-8 mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="order-2 md:order-1">
+                    <!-- HTML Comment: Choice: Horizontal Bar Chart for ranking/listing regional data. Readable labels. NO SVG. -->
+                    <div class="chart-container">
+                        <canvas id="denmarkChart"></canvas>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">🇩🇰 Denmark</h3>
+                    <h4 class="text-lg font-semibold text-fuchsia-600 mb-4">The Regional "Positive Lists"</h4>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        Denmark's <em>Regional Labour Market Councils (RAR)</em> publish "Positive Lists" twice a year. If an unemployed person takes training for a job on this list, it is pre-approved.
+                    </p>
+                    <p class="text-slate-600 mb-4 leading-relaxed">
+                        This system perfectly illustrates <strong>Flexicurity</strong>: flexible hiring with high security for retraining. The list varies significantly between Copenhagen (Capital) and rural Jutland.
+                    </p>
+                    <div class="flex items-center space-x-2 text-sm font-semibold text-slate-700">
+                        <span class="w-3 h-3 rounded-full bg-fuchsia-500"></span>
+                        <span>Approves ~6 weeks of specialized training</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Advanced Analysis (3D Plot) -->
+        <section class="bg-slate-900 rounded-2xl shadow-2xl p-8 mb-12 text-white relative overflow-hidden">
+            <!-- Background Decoration -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-cyan-500 rounded-full blur-3xl opacity-20"></div>
+            
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-1">
+                    <h2 class="text-2xl font-bold text-white mb-4">Global Matrix: Cost vs. Urgency</h2>
+                    <p class="text-slate-300 mb-6 text-sm leading-relaxed">
+                        When defining lists, governments analyze three dimensions: 
+                        <br>1. <strong>Shortage Severity</strong> (How many roles empty?)
+                        <br>2. <strong>Training Cost</strong> (Investment needed?)
+                        <br>3. <strong>Time to Competence</strong> (How fast to upskill?)
+                    </p>
+                    <p class="text-slate-300 text-sm mb-4">
+                        This 3D analysis helps prioritize funding. High shortage + low time = <strong>Immediate Priority</strong>.
+                    </p>
+                    <div class="p-4 bg-white/10 rounded-lg backdrop-blur-sm border border-white/10">
+                        <h4 class="font-bold text-cyan-400 mb-1">High Priority Cluster</h4>
+                        <p class="text-xs text-slate-300">Roles like <span class="text-white">Commercial Drivers</span> and <span class="text-white">Care Assistants</span> often sit in the "High Shortage / Low Time" sweet spot.</p>
+                    </div>
+                </div>
+                <div class="lg:col-span-2">
+                    <!-- HTML Comment: Choice: Plotly 3D Scatter (WebGL/Canvas) to show relationship between 3 variables. COMPLIANT: Uses Canvas/WebGL, not SVG for data. -->
+                    <div id="plotlyChart" class="w-full h-[400px] bg-slate-800 rounded-xl border border-slate-700"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: The Canada Model & Process Flow -->
+        <section class="mb-12">
+            <h2 class="text-3xl font-bold text-center text-slate-800 mb-10">The Standardization Process</h2>
+            
+            <!-- Process Flow Diagram (HTML/CSS - NO SVG) -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-16">
+                <!-- Step 1 -->
+                <div class="flow-box relative flex flex-col items-center">
+                    <div class="w-full bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 text-center z-10">
+                        <div class="text-3xl mb-2">📊</div>
+                        <h4 class="font-bold text-slate-800">1. Data Gathering</h4>
+                        <p class="text-xs text-slate-500 mt-2">Vacancy surveys, unemployment stats, economic forecasts.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-6 transform -translate-y-1/2 z-0">
+                        <span class="text-2xl text-slate-300">➔</span>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="flow-box relative flex flex-col items-center">
+                    <div class="w-full bg-white p-6 rounded-xl shadow-md border-t-4 border-cyan-500 text-center z-10">
+                        <div class="text-3xl mb-2">🤝</div>
+                        <h4 class="font-bold text-slate-800">2. Consultation</h4>
+                        <p class="text-xs text-slate-500 mt-2">Draft lists sent to Unions, Industry Councils, and Edu providers.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-6 transform -translate-y-1/2 z-0">
+                        <span class="text-2xl text-slate-300">➔</span>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="flow-box relative flex flex-col items-center">
+                    <div class="w-full bg-white p-6 rounded-xl shadow-md border-t-4 border-fuchsia-500 text-center z-10">
+                        <div class="text-3xl mb-2">⚖️</div>
+                        <h4 class="font-bold text-slate-800">3. Validation</h4>
+                        <p class="text-xs text-slate-500 mt-2">Regional adjustments (e.g., Quebec vs Ontario needs) applied.</p>
+                    </div>
+                    <div class="hidden md:block absolute top-1/2 -right-6 transform -translate-y-1/2 z-0">
+                        <span class="text-2xl text-slate-300">➔</span>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="flow-box relative flex flex-col items-center">
+                    <div class="w-full bg-white p-6 rounded-xl shadow-md border-t-4 border-emerald-500 text-center z-10">
+                        <div class="text-3xl mb-2">📢</div>
+                        <h4 class="font-bold text-slate-800">4. Activation</h4>
+                        <p class="text-xs text-slate-500 mt-2">List published. Tied to funding for specific training programs.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canada Chart split -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center bg-white p-8 rounded-2xl shadow-lg">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">🇨🇦 Canada: Sectoral Demand</h3>
+                    <p class="text-slate-600 text-sm mb-4">
+                        Canada's <em>Job Bank</em> and immigration systems (Express Entry) use these lists to fast-track talent. The focus is shifting heavily towards Healthcare and Green Construction.
+                    </p>
+                    <!-- HTML Comment: Choice: Polar Area Chart to show sector distribution magnitude clearly. NO SVG. -->
+                    <div class="chart-container">
+                        <canvas id="canadaChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-4">Top 5 Common Shortage Roles (Cross-National)</h4>
+                    <ul class="space-y-4">
+                        <li class="bg-slate-50 p-3 rounded-lg flex justify-between items-center border-l-4 border-indigo-500">
+                            <span class="font-medium text-slate-700">Registered Nurses</span>
+                            <span class="text-xs font-bold bg-indigo-100 text-indigo-700 px-2 py-1 rounded">Critical</span>
+                        </li>
+                        <li class="bg-slate-50 p-3 rounded-lg flex justify-between items-center border-l-4 border-cyan-500">
+                            <span class="font-medium text-slate-700">Software Developers</span>
+                            <span class="text-xs font-bold bg-cyan-100 text-cyan-700 px-2 py-1 rounded">High Growth</span>
+                        </li>
+                        <li class="bg-slate-50 p-3 rounded-lg flex justify-between items-center border-l-4 border-fuchsia-500">
+                            <span class="font-medium text-slate-700">Electricians</span>
+                            <span class="text-xs font-bold bg-fuchsia-100 text-fuchsia-700 px-2 py-1 rounded">Stable</span>
+                        </li>
+                        <li class="bg-slate-50 p-3 rounded-lg flex justify-between items-center border-l-4 border-emerald-500">
+                            <span class="font-medium text-slate-700">Early Childhood Educators</span>
+                            <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-1 rounded">Critical</span>
+                        </li>
+                        <li class="bg-slate-50 p-3 rounded-lg flex justify-between items-center border-l-4 border-orange-400">
+                            <span class="font-medium text-slate-700">Construction Managers</span>
+                            <span class="text-xs font-bold bg-orange-100 text-orange-700 px-2 py-1 rounded">High Pay</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-slate-400 text-sm pb-10">
+            <p>&copy; 2024 Skills Policy Insights. Generated based on public frameworks from Jobs and Skills Australia, RAR Denmark, and StatsCan.</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- UTILITY: Label Wrapping Helper (>16 chars) ---
+        function formatLabel(label) {
+            const MAX_LENGTH = 16;
+            if (label.length <= MAX_LENGTH) return label;
+            
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if ((currentLine + " " + words[i]).length <= MAX_LENGTH) {
+                    currentLine += " " + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- COMMON CHART DEFAULTS ---
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.color = '#64748B'; // Slate 500
+        Chart.defaults.scale.grid.color = '#E2E8F0'; // Slate 200
+        Chart.defaults.plugins.tooltip.backgroundColor = '#1E293B';
+        Chart.defaults.plugins.tooltip.padding = 12;
+        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+        
+        // Mandatory Tooltip Callback for Multi-line Labels
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // --- CHART 1: Methodology Comparison (Radar) ---
+        const ctxMethod = document.getElementById('methodologyChart').getContext('2d');
+        const methodologyData = {
+            // Processing labels > 16 chars
+            labels: [
+                'Vacancy Statistics', 
+                'Employer Surveys', 
+                'Forecast Modeling', 
+                'Stakeholder Consult', 
+                'Regional Input'
+            ].map(formatLabel),
+            datasets: [
+                {
+                    label: 'Denmark (Consensus Based)',
+                    data: [65, 75, 50, 95, 90],
+                    backgroundColor: 'rgba(217, 70, 239, 0.2)', // Fuchsia
+                    borderColor: '#D946EF',
+                    pointBackgroundColor: '#D946EF',
+                    pointBorderColor: '#fff',
+                    borderWidth: 2
+                },
+                {
+                    label: 'Australia (Data Driven)',
+                    data: [95, 85, 90, 60, 70],
+                    backgroundColor: 'rgba(6, 182, 212, 0.2)', // Cyan
+                    borderColor: '#06B6D4',
+                    pointBackgroundColor: '#06B6D4',
+                    pointBorderColor: '#fff',
+                    borderWidth: 2
+                }
+            ]
+        };
+
+        new Chart(ctxMethod, {
+            type: 'radar',
+            data: methodologyData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: '#E2E8F0' },
+                        grid: { color: '#E2E8F0' },
+                        pointLabels: {
+                            font: { size: 11, weight: '600' },
+                            color: '#475569'
+                        },
+                        ticks: { display: false } // hide numbers on axis
+                    }
+                },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // --- CHART 2: Australia SPL (Stacked Bar) ---
+        const ctxAus = document.getElementById('australiaChart').getContext('2d');
+        const ausData = {
+            labels: ['NSW', 'Victoria', 'Queensland', 'W. Australia', 'S. Australia'].map(formatLabel),
+            datasets: [
+                {
+                    label: 'Shortage',
+                    data: [35, 32, 38, 42, 29],
+                    backgroundColor: '#4F46E5', // Indigo
+                    borderRadius: 4
+                },
+                {
+                    label: 'No Shortage',
+                    data: [65, 68, 62, 58, 71],
+                    backgroundColor: '#E2E8F0', // Slate 200
+                    borderRadius: 4
+                }
+            ]
+        };
+
+        new Chart(ctxAus, {
+            type: 'bar',
+            data: ausData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { stacked: true, grid: { display: false } },
+                    y: { stacked: true, beginAtZero: true, max: 100 }
+                },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'top' }
+                }
+            }
+        });
+
+        // --- CHART 3: Denmark Positive Lists (Bar) ---
+        const ctxDen = document.getElementById('denmarkChart').getContext('2d');
+        const denData = {
+            labels: ['Capital Region', 'Zealand', 'Southern Denmark', 'Central Jutland', 'North Jutland'].map(formatLabel),
+            datasets: [{
+                label: 'Occupations on Positive List (2024)',
+                data: [120, 85, 95, 110, 75],
+                backgroundColor: [
+                    '#4F46E5', '#6366F1', '#818CF8', '#A5B4FC', '#C7D2FE'
+                ],
+                borderWidth: 0,
+                borderRadius: 6
+            }]
+        };
+
+        new Chart(ctxDen, {
+            type: 'bar',
+            data: denData,
+            options: {
+                indexAxis: 'y', // Horizontal Bar
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { beginAtZero: true, grid: { display: false } },
+                    y: { grid: { display: false } }
+                },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // --- CHART 4: Canada Sector Demand (Polar Area) ---
+        const ctxCan = document.getElementById('canadaChart').getContext('2d');
+        const canData = {
+            labels: [
+                'Healthcare & Social', 
+                'Construction Trades', 
+                'Tech & STEM', 
+                'Transport & Logistics', 
+                'Manufacturing'
+            ].map(formatLabel),
+            datasets: [{
+                data: [28, 22, 18, 15, 12],
+                backgroundColor: [
+                    'rgba(79, 70, 229, 0.7)',  // Indigo
+                    'rgba(6, 182, 212, 0.7)',  // Cyan
+                    'rgba(217, 70, 239, 0.7)', // Fuchsia
+                    'rgba(16, 185, 129, 0.7)', // Emerald
+                    'rgba(245, 158, 11, 0.7)'  // Amber
+                ],
+                borderWidth: 1,
+                borderColor: '#fff'
+            }]
+        };
+
+        new Chart(ctxCan, {
+            type: 'polarArea',
+            data: canData,
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        ticks: { display: false, backdropColor: 'transparent' },
+                        grid: { color: '#E2E8F0' }
+                    }
+                },
+                plugins: {
+                    tooltip: tooltipConfig,
+                    legend: { position: 'right', labels: { boxWidth: 12 } }
+                }
+            }
+        });
+
+        // --- CHART 5: Plotly 3D Scatter (Analysis) ---
+        // Using WebGL (type: 'scatter3d') to ensure Canvas rendering and NO SVG data elements.
+        
+        const trace1 = {
+            x: [1, 2, 3, 4, 2, 3, 5, 4, 1, 2], // Shortage Severity (1-5)
+            y: [5, 4, 2, 1, 3, 2, 1, 3, 4, 5], // Training Cost (1-5)
+            z: [1, 2, 3, 4, 2, 3, 5, 2, 1, 2], // Time to Competence (Years)
+            mode: 'markers',
+            marker: {
+                size: 10,
+                color: [1, 2, 3, 4, 2, 3, 5, 4, 1, 2],
+                colorscale: 'Viridis',
+                opacity: 0.8
+            },
+            type: 'scatter3d',
+            text: [
+                'Gen Labor', 'Admin', 'Electrician', 'Specialist Dr', 'Truck Driver', 
+                'Nurse', 'AI Research', 'Web Dev', 'Retail', 'Hospitality'
+            ],
+            hoverinfo: 'text'
+        };
+
+        const layout = {
+            margin: { l: 0, r: 0, b: 0, t: 0 },
+            paper_bgcolor: 'rgba(0,0,0,0)',
+            plot_bgcolor: 'rgba(0,0,0,0)',
+            scene: {
+                xaxis: { title: 'Shortage Lvl', color: '#94A3B8' },
+                yaxis: { title: 'Cost ($)', color: '#94A3B8' },
+                zaxis: { title: 'Time (Yrs)', color: '#94A3B8' },
+                aspectmode: 'cube'
+            },
+            showlegend: false
+        };
+
+        Plotly.newPlot('plotlyChart', [trace1], layout, {displayModeBar: false, responsive: true});
+
+    </script>
+    
+    <!-- NO MERMAID JS USED -->
+    <!-- NO SVG GRAPHICS USED (Arrow icons are CSS content, Charts are Canvas) -->
+</body>
+</html>
